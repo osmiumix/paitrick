@@ -1,0 +1,63 @@
+---
+import { t, base as lb, type Lang } from '../i18n/translations';
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const tr = t(lang);
+const b = lb(lang);
+const links = [
+  { href: `${b}/`, label: tr.nav.home },
+  { href: `${b}/story`, label: tr.nav.story },
+  { href: `${b}/mission`, label: tr.nav.mission },
+  { href: `${b}/blog`, label: tr.nav.blog },
+  { href: `${b}/workshops`, label: tr.nav.workshops },
+  { href: `${b}/partner`, label: tr.nav.partner },
+  { href: `${b}/contact`, label: tr.nav.contact },
+];
+const currentPath = Astro.url.pathname;
+---
+<header class="fixed top-0 left-0 right-0 z-50" style="background:rgba(0,0,0,0.85);backdrop-filter:blur(20px);border-bottom:1px solid rgba(0,168,255,0.1);">
+  <div class="max-w-7xl mx-auto px-4 flex items-center justify-between h-16">
+    <!-- Logo -->
+    <a href={`${b}/`} class="flex items-center gap-2 no-underline">
+      <span class="text-xl font-black tracking-tight" style="color:#00a8ff;text-shadow:0 0 20px rgba(0,168,255,0.7);">PAI</span><span class="text-xl font-black tracking-tight text-gold" style="text-shadow:0 0 20px rgba(255,215,0,0.7);">trick</span>
+    </a>
+    <!-- Desktop nav -->
+    <nav class="hidden lg:flex items-center gap-5">
+      {links.map(link => (
+        <a href={link.href} class={`nav-link ${currentPath === link.href ? 'text-ai-blue' : ''}`}>{link.label}</a>
+      ))}
+    </nav>
+    <!-- Lang switcher -->
+    <div class="flex items-center gap-2 text-xs font-bold">
+      <a href={currentPath.replace(/^\/(en|th)(\/|$)/, '/').replace(/^\/+/, '/') || '/'}
+         class={`px-2 py-1 rounded transition-all ${lang==='de'?'text-ai-blue border border-ai-blue/40 bg-ai-blue/10':'text-text-muted hover:text-ai-blue'}`}>DE</a>
+      <a href={`/en${currentPath.replace(/^\/(en|th)(\/|$)/, '/')}`}
+         class={`px-2 py-1 rounded transition-all ${lang==='en'?'text-gold border border-gold/40 bg-gold/10':'text-text-muted hover:text-gold'}`}>EN</a>
+      <a href={`/th${currentPath.replace(/^\/(en|th)(\/|$)/, '/')}`}
+         class={`px-2 py-1 rounded transition-all ${lang==='th'?'text-chrome border border-chrome/40 bg-chrome/10':'text-text-muted hover:text-chrome'}`}>TH</a>
+    </div>
+    <!-- Mobile hamburger -->
+    <button id="menu-btn" class="lg:hidden text-text-muted hover:text-ai-blue transition-colors" aria-label="Menu">
+      <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+      </svg>
+    </button>
+  </div>
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="hidden lg:hidden px-4 pb-4 border-t border-white/5">
+    {links.map(link => (
+      <a href={link.href} class="block py-2 nav-link text-sm">{link.label}</a>
+    ))}
+    <div class="flex gap-3 mt-3 pt-3 border-t border-white/5">
+      <a href={currentPath.replace(/^\/(en|th)(\/|$)/, '/')} class="lang-badge lang-badge-de">DE</a>
+      <a href={`/en${currentPath.replace(/^\/(en|th)(\/|$)/, '/')}`} class="lang-badge lang-badge-en">EN</a>
+      <a href={`/th${currentPath.replace(/^\/(en|th)(\/|$)/, '/')}`} class="lang-badge lang-badge-th">TH</a>
+    </div>
+  </div>
+</header>
+<div class="h-16"></div>
+<script>
+  document.getElementById('menu-btn')?.addEventListener('click', () => {
+    document.getElementById('mobile-menu')?.classList.toggle('hidden');
+  });
+</script>

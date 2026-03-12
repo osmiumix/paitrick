@@ -1,0 +1,55 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { t } from '../../i18n/translations';
+const lang = 'de';
+const tr = t(lang);
+const posts = [
+  {
+    slug: 'was-ist-chatgpt',
+    title: 'Was ist ChatGPT wirklich?',
+    date: '2025-01-15',
+    langs: ['de'],
+    topic: 'erklaerung',
+    excerpt: 'ChatGPT ist kein Roboter und kein Mensch. Es ist ein Werkzeug — und hier erkläre ich dir genau, wie es funktioniert.',
+  },
+  {
+    slug: 'wie-ai-mir-das-leben-gerettet-hat',
+    title: 'Wie AI mir das Leben gerettet hat',
+    date: '2025-02-03',
+    langs: ['de'],
+    topic: 'persoenlich',
+    excerpt: 'Eine persönliche Geschichte über Leberzirrhose, Hoffnungslosigkeit — und wie ein KI-Chatbot alles veränderte.',
+  },
+];
+---
+<Layout lang={lang} title={tr.blog.title}>
+
+  <section class="py-24 px-6" style="background:linear-gradient(135deg,#000000,#090912);">
+    <div class="max-w-4xl mx-auto text-center">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold mb-6 tracking-widest uppercase" style="background:rgba(0,168,255,0.1);border:1px solid rgba(0,168,255,0.25);color:#00a8ff;">&#x1F4DD; Blog</div>
+      <h1 class="text-4xl md:text-5xl font-black mb-4">{tr.blog.title}</h1>
+      <p class="text-text-muted">Ehrliche Einblicke in die Welt der AI</p>
+    </div>
+  </section>
+
+  <section class="py-16 px-6" style="background:#000000;">
+    <div class="max-w-5xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {posts.map((post, i) => (
+          <article class="card p-6 observe" style={`transition-delay:${i*0.1}s`}>
+            <div class="flex items-center gap-2 mb-3">
+              {post.langs.map(l => (
+                <span class={`lang-badge lang-badge-${l}`}>{l.toUpperCase()}</span>
+              ))}
+              <time class="text-xs text-text-muted ml-auto">{post.date}</time>
+            </div>
+            <h2 class="text-xl font-bold mb-3 text-text-light">{post.title}</h2>
+            <p class="text-text-muted text-sm mb-5 leading-relaxed">{post.excerpt}</p>
+            <a href={`/blog/${post.slug}`} class="btn-blue text-xs px-4 py-2">{tr.blog.readMore}</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+</Layout>

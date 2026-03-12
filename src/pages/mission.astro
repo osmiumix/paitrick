@@ -1,0 +1,82 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { t } from '../i18n/translations';
+const lang = 'de';
+const tr = t(lang);
+---
+<Layout lang={lang} title={tr.mission.title}>
+
+  <!-- HERO -->
+  <section class="py-24 px-6" style="background:linear-gradient(135deg,#000000,#090912);">
+    <div class="max-w-4xl mx-auto text-center">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold mb-6 tracking-widest uppercase" style="background:rgba(0,168,255,0.1);border:1px solid rgba(0,168,255,0.25);color:#00a8ff;">&#x1F3AF; Mission</div>
+      <h1 class="text-4xl md:text-5xl font-black mb-8">{tr.mission.statement}</h1>
+      <div class="w-24 h-0.5 mx-auto" style="background:linear-gradient(90deg,transparent,#00a8ff,transparent);"></div>
+    </div>
+  </section>
+
+  <!-- 3 PILLARS -->
+  <section class="py-20 px-6" style="background:#000000;">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-2xl font-black text-center mb-12 observe">Drei Säulen</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {tr.mission.pillars.map((p, i) => (
+          <div class="card p-8 text-center observe" style={`transition-delay:${i*0.15}s`}>
+            <div class="text-5xl mb-4">{p.icon}</div>
+            <h3 class="text-xl font-black mb-3" style="color:#ffd700;">{p.title}</h3>
+            <p class="text-text-muted leading-relaxed">{p.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT IT'S NOT -->
+  <section class="py-20 px-6" style="background:#090912;">
+    <div class="max-w-3xl mx-auto observe">
+      <h2 class="text-2xl font-black mb-8 text-center" style="color:#8892a0;">{tr.mission.not_title}</h2>
+      <div class="glass p-8">
+        <ul class="space-y-4">
+          {tr.mission.not_list.map(item => (
+            <li class="flex items-center gap-3 text-text-muted">
+              <span style="color:#00a8ff;font-size:1.2rem;">&#x2715;</span>
+              {item}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- TARGET AUDIENCE -->
+  <section class="py-20 px-6" style="background:#000000;">
+    <div class="max-w-5xl mx-auto">
+      <h2 class="text-2xl font-black mb-12 text-center observe">Für wen?</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {[
+          { icon: 'ðµ', label: 'Senioren' },
+          { icon: 'ð¨âð¾', label: 'Landwirte' },
+          { icon: 'ð©âð¼', label: 'KMUs' },
+          { icon: 'ð', label: 'Expats' },
+        ].map((a, i) => (
+          <div class="glass p-6 text-center observe" style={`transition-delay:${i*0.1}s`}>
+            <div class="text-4xl mb-3">{a.icon}</div>
+            <p class="font-bold text-chrome">{a.label}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-20 px-6 text-center" style="background:#090912;">
+    <div class="max-w-2xl mx-auto observe">
+      <h2 class="text-3xl font-black mb-6">Bereit, <span style="color:#00a8ff;" class="glow-blue">mitzumachen?</span></h2>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="/workshops" class="btn-gold">Workshops &#x2192;</a>
+        <a href="/partner" class="btn-blue">Partner werden</a>
+      </div>
+    </div>
+  </section>
+
+</Layout>

@@ -1,0 +1,100 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { t } from '../i18n/translations';
+const lang = 'de';
+const tr = t(lang);
+const c = tr.contact;
+---
+<Layout lang={lang} title={c.title}>
+
+  <section class="py-24 px-6" style="background:linear-gradient(135deg,#000000,#090912);">
+    <div class="max-w-4xl mx-auto text-center">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold mb-6 tracking-widest uppercase" style="background:rgba(0,168,255,0.1);border:1px solid rgba(0,168,255,0.25);color:#00a8ff;">&#x1F4EC; Kontakt</div>
+      <h1 class="text-4xl md:text-5xl font-black mb-4">{c.title}</h1>
+      <p class="text-xl text-text-muted">{c.sub}</p>
+    </div>
+  </section>
+
+  <section class="py-16 px-6" style="background:#000000;">
+    <div class="max-w-5xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+
+        <!-- Contact form -->
+        <div class="observe">
+          <h2 class="text-2xl font-black mb-6">Schreib mir</h2>
+          <form class="glass p-8 space-y-4" onsubmit="handleSubmit(event)">
+            <div>
+              <label class="block text-sm text-text-muted mb-1">{tr.form.name}</label>
+              <input type="text" class="form-input" placeholder={tr.form.name} required />
+            </div>
+            <div>
+              <label class="block text-sm text-text-muted mb-1">{tr.form.email}</label>
+              <input type="email" class="form-input" placeholder={tr.form.email} required />
+            </div>
+            <div>
+              <label class="block text-sm text-text-muted mb-1">{tr.form.message}</label>
+              <textarea class="form-input" rows="5" placeholder={tr.form.message} required></textarea>
+            </div>
+            <button type="submit" class="btn-gold w-full justify-center">{tr.form.send}</button>
+            <p id="thanks" class="hidden text-center text-ai-blue font-semibold">{tr.form.thanks}</p>
+          </form>
+        </div>
+
+        <!-- Newsletter + Social -->
+        <div class="space-y-8 observe" style="transition-delay:0.15s">
+          <!-- Newsletter -->
+          <div class="glass p-8">
+            <h2 class="text-2xl font-black mb-2">{c.newsletter_title}</h2>
+            <p class="text-text-muted text-sm mb-4">{c.newsletter_desc}</p>
+            <form onsubmit="handleNewsletter(event)" class="flex gap-2">
+              <input type="email" class="form-input" placeholder={c.newsletter_placeholder} required style="flex:1;" />
+              <button type="submit" class="btn-gold whitespace-nowrap">{c.newsletter_btn}</button>
+            </form>
+            <p id="nl-thanks" class="hidden mt-3 text-ai-blue text-sm font-semibold">{tr.form.thanks}</p>
+          </div>
+
+          <!-- Social -->
+          <div class="glass p-8">
+            <h2 class="text-xl font-black mb-6">Social Media</h2>
+            <div class="space-y-3">
+              <a href="https://x.com" target="_blank" rel="noopener"
+                 class="flex items-center gap-3 p-3 rounded-lg transition-all text-text-muted hover:text-ai-blue"
+                 style="border:1px solid rgba(255,255,255,0.05);">
+                <span style="color:#00a8ff;">&#x1D54F;</span> X / Twitter
+              </a>
+              <a href="https://facebook.com" target="_blank" rel="noopener"
+                 class="flex items-center gap-3 p-3 rounded-lg transition-all text-text-muted hover:text-ai-blue"
+                 style="border:1px solid rgba(255,255,255,0.05);">
+                <span style="color:#00a8ff;">f</span> Facebook
+              </a>
+              <a href="https://instagram.com" target="_blank" rel="noopener"
+                 class="flex items-center gap-3 p-3 rounded-lg transition-all text-text-muted hover:text-ai-blue"
+                 style="border:1px solid rgba(255,255,255,0.05);">
+                <span style="color:#00a8ff;">&#x1F4F7;</span> Instagram
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</Layout>
+<script>
+  function handleSubmit(e: Event) {
+    e.preventDefault();
+    document.getElementById('thanks')?.classList.remove('hidden');
+    (e.target as HTMLFormElement).reset();
+  }
+  function handleNewsletter(e: Event) {
+    e.preventDefault();
+    const email = (e.target as HTMLFormElement).querySelector('input')?.value;
+    if (email) {
+      const subs = JSON.parse(localStorage.getItem('paitrick_newsletter') || '[]');
+      subs.push({ email, date: new Date().toISOString() });
+      localStorage.setItem('paitrick_newsletter', JSON.stringify(subs));
+    }
+    document.getElementById('nl-thanks')?.classList.remove('hidden');
+    (e.target as HTMLFormElement).reset();
+  }
+</script>

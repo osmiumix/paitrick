@@ -1,0 +1,45 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { t } from '../../i18n/translations';
+const lang = 'en';
+const tr = t(lang);
+const wp = tr.workshops_page;
+---
+<Layout lang={lang} title={wp.title}>
+
+  <section class="py-24 px-6" style="background:linear-gradient(135deg,#000000,#090912);">
+    <div class="max-w-4xl mx-auto text-center">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold mb-6 tracking-widest uppercase" style="background:rgba(0,168,255,0.1);border:1px solid rgba(0,168,255,0.25);color:#00a8ff;">&#x1F4CB; {wp.title}</div>
+      <h1 class="text-4xl md:text-5xl font-black mb-4">{wp.title}</h1>
+      <p class="text-xl text-text-muted max-w-2xl mx-auto">{wp.sub}</p>
+    </div>
+  </section>
+
+  <section class="py-16 px-6" style="background:#000000;">
+    <div class="max-w-5xl mx-auto">
+      <div class="glass p-8 mb-12 observe"><p class="text-lg text-text-muted leading-relaxed text-center">{wp.desc}</p></div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+        {wp.locations.map((loc, i) => (
+          <div class="card p-8 observe" style={`transition-delay:${i*0.1}s`}>
+            <h3 class="text-2xl font-black mb-2" style="color:#ffd700;">{loc.city}</h3>
+            <p class="text-text-muted">{loc.info}</p>
+          </div>
+        ))} 
+      </div>
+      <div class="observe">
+        <h2 class="text-2xl font-black mb-8">{wp.form_title}</h2>
+        <form class="glass p-8 space-y-4" onsubmit="handleSubmit(event)">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div><label class="block text-sm text-text-muted mb-1">{tr.form.name}</label><input type="text" class="form-input" required /></div>
+            <div><label class="block text-sm text-text-muted mb-1">{tr.form.email}</label><input type="email" class="form-input" required /></div>
+          </div>
+          <div><label class="block text-sm text-text-muted mb-1">{tr.form.message}</label><textarea class="form-input" rows="4"></textarea></div>
+          <button type="submit" class="btn-gold w-full justify-center">{tr.form.send}</button>
+          <p id="thanks" class="hidden text-center text-ai-blue font-semibold">{tr.form.thanks}</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</Layout>
+<script>function handleSubmit(e) { e.preventDefault(); document.getElementById('thanks')?.classList.remove('hidden'); e.target.reset(); }</script>

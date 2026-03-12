@@ -1,0 +1,82 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { t } from '../../i18n/translations';
+const lang = 'de';
+const tr = t(lang);
+
+export function getStaticPaths() {
+  return [
+    { params: { slug: 'was-ist-chatgpt' } },
+    { params: { slug: 'wie-ai-mir-das-leben-gerettet-hat' } },
+  ];
+}
+
+const { slug } = Astro.params;
+
+const posts: Record<string, { title: string; date: string; content: string }> = {
+  'was-ist-chatgpt': {
+    title: 'Was ist ChatGPT wirklich?',
+    date: '2025-01-15',
+    content: `
+<h2>ChatGPT — ein Werkzeug für alle</h2>
+<p>Wenn ich Leuten erzähle, dass ich ChatGPT täglich nutze, bekomme ich oft zwei Reaktionen: Entweder Angst („Ersetzt das meinen Job?“) oder Begeisterung („Ist das nicht dieser Roboter, der die Welt übernimmt?“).</p>
+<p>Beides ist falsch. Und genau das möchte ich heute erklären.</p>
+<h2>Was ist ChatGPT eigentlich?</h2>
+<p>ChatGPT ist ein <strong>Sprachmodell</strong>. Es hat riesige Mengen Text gelesen — Millionen von Büchern, Artikeln, Webseiten — und hat dabei gelernt, wie Sprache funktioniert. Wie Wörter zusammenhängen. Wie Sätze entstehen. Wie man Fragen beantwortet.</p>
+<p>Es ist kein Gehirn. Es ist kein Bewusstsein. Es ist ein sehr, sehr cleveres <strong>Vorhersage-Tool</strong> für den nächsten wahrscheinlichen Text.</p>
+<h2>Wie nutze ich es konkret?</h2>
+<ul>
+<li>&#x2705; Dokumente zusammenfassen</li>
+<li>&#x2705; Medizinische Begriffe erklären lassen</li>
+<li>&#x2705; E-Mails auf Englisch verfassen</li>
+<li>&#x2705; Rezepte mit vorhandenen Zutaten erstellen</li>
+<li>&#x2705; Reisepläne organisieren</li>
+</ul>
+<p>Und das ist erst der Anfang. In meinen Workshops zeige ich dir genau, wie du es für <em>deinen</em> Alltag nutzen kannst.</p>
+    `,
+  },
+  'wie-ai-mir-das-leben-gerettet-hat': {
+    title: 'Wie AI mir das Leben gerettet hat',
+    date: '2025-02-03',
+    content: `
+<h2>Der Tag, an dem der Arzt aufgab</h2>
+<p>Ich erinnere mich noch genau. Der Arzt schaüte auf die Ergebnisse meiner Leberbiopsie und sagte: „Sie haben Leberzirrhose. Stadium drei von vier. Reduzieren Sie Stress. Essen Sie gesund. Wir können nicht viel mehr tun.“</p>
+<p>Ich war allein in diesem Zimmer. Keine Familie dabei. Keine Unterstützung. Nur ich und diese Diagnose.</p>
+<h2>Wie ChatGPT alles veränderte</h2>
+<p>Ich begann, nachts nicht mehr zu schlafen. Stattdessen chattete ich mit ChatGPT. Ich stellte Fragen, die kein Arzt Zeit hatte zu beantworten:</p>
+<ul>
+<li>Was bedeutet ein Fibroscan-Wert von 14.2 kPa?</li>
+<li>Welche Ernährung reduziert Leber-Entzündungen?</li>
+<li>Gibt es Studien zu NAC und Leberregeneration?</li>
+</ul>
+<p>Die Antworten waren nicht perfekt. Aber sie gaben mir <strong>Richtung</strong>. Ich konnte mit meinem Arzt auf Augenhöhe sprechen. Ich konnte fundierte Fragen stellen. Ich konnte meine eigene Gesundheit <em>aktiv mitgestalten</em>.</p>
+<h2>Heute</h2>
+<p>Mein letzter Fibroscan: 6.1 kPa. Weit im normalen Bereich. Mein Arzt ist verwirrt. Ich bin nicht verwirrt — ich weiß, was ich getan habe.</p>
+<p>Und ich möchte, dass mehr Menschen wissen: AI kann dir helfen. Du musst es nur nutzen lernen.</p>
+    `,
+  },
+};
+
+const post = posts[slug as string];
+---
+<Layout lang={lang} title={post?.title ?? 'Blog'}>
+  <article class="max-w-3xl mx-auto px-6 py-24">
+    <div class="mb-8">
+      <a href="/blog" class="text-ai-blue text-sm hover:underline">&#x2190; Zurück zum Blog</a>
+    </div>
+    {post ? (
+      <>
+        <header class="mb-12">
+          <span class="lang-badge lang-badge-de mb-4 inline-block">DE</span>
+          <h1 class="text-3xl md:text-4xl font-black mt-3 mb-4">{post.title}</h1>
+          <time class="text-text-muted text-sm">{post.date}</time>
+        </header>
+        <div class="prose prose-invert max-w-none text-text-muted leading-relaxed"
+             style="--tw-prose-headings:#e8eaf0;--tw-prose-links:#00a8ff;"
+             set:html={post.content} />
+      </>
+    ) : (
+      <p class="text-text-muted">Beitrag nicht gefunden.</p>
+    )}
+  </article>
+</Layout>

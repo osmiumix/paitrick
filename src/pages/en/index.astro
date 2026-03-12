@@ -1,0 +1,94 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { t } from '../../i18n/translations';
+const lang = 'en';
+const tr = t(lang);
+const posts = [
+  { slug: 'was-ist-chatgpt', title: 'Was ist ChatGPT wirklich?', date: '2025-01-15', excerpt: 'ChatGPT ist kein Roboter und kein Mensch. Es ist ein Werkzeug — und hier erkläre ich genau, wie es funktioniert.' },
+  { slug: 'wie-ai-mir-das-leben-gerettet-hat', title: 'Wie AI mir das Leben gerettet hat', date: '2025-02-03', excerpt: 'Eine persönliche Geschichte über Leberzirrhose, Hoffnungslosigkeit — und wie ein KI-Chatbot alles veränderte.' },
+];
+---
+<Layout lang={lang} title="AI for everyone">
+
+  <section class="relative min-h-screen flex items-center overflow-hidden" style="background:linear-gradient(135deg,#000000 0%,#090912 50%,#000511 100%);">
+    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+      <div class="absolute top-1/4 right-0 w-96 h-96 rounded-full opacity-10" style="background:radial-gradient(circle,#00a8ff,transparent 70%);transform:translateX(30%);"></div>
+      <div class="absolute bottom-1/4 left-0 w-72 h-72 rounded-full opacity-8" style="background:radial-gradient(circle,#ffd700,transparent 70%);transform:translateX(-30%);"></div>
+    </div>
+    <div class="max-w-7xl mx-auto px-6 py-20 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center w-full">
+      <div>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold mb-6 tracking-widest uppercase" style="background:rgba(0,168,255,0.1);border:1px solid rgba(0,168,255,0.25);color:#00a8ff;">&#x1F916; PAItrick</div>
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-black mb-6 leading-tight" style="color:#e8eaf0;">{tr.hero.headline}</h1>
+        <p class="text-lg text-text-muted mb-8 leading-relaxed max-w-lg">{tr.hero.sub}</p>
+        <div class="flex flex-wrap gap-4">
+          <a href="/en/story" class="btn-gold">{tr.hero.cta} &#x2192;</a>
+          <a href="/en/mission" class="btn-blue">{tr.hero.cta2}</a>
+        </div>
+      </div>
+      <div class="flex justify-center lg:justify-end">
+        <div class="relative">
+          <div class="absolute inset-0 rounded-2xl" style="background:radial-gradient(circle,rgba(0,168,255,0.2),transparent 70%);filter:blur(20px);"></div>
+          <img src="/images/cyborg-face.png" alt="PAItrick AI" class="relative w-72 h-72 lg:w-96 lg:h-96 object-cover rounded-2xl animate-float" style="box-shadow:0 0 60px rgba(0,168,255,0.3),0 0 120px rgba(0,168,255,0.1);" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-24 px-6" style="background:linear-gradient(180deg,#000000,#090912);">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-16 observe">
+        <h2 class="text-3xl md:text-4xl font-black mb-4">What <span class="glow-blue" style="color:#00a8ff;">PAItrick</span> does</h2>
+        <div class="w-16 h-0.5 mx-auto" style="background:linear-gradient(90deg,transparent,#00a8ff,transparent);"></div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {tr.features.map((f, i) => (
+          <div class="card p-8 observe" style={`transition-delay:${i*0.15}s`}>
+            <div class="text-4xl mb-4">{f.icon}</div>
+            <h3 class="text-xl font-bold mb-3" style="color:#00a8ff;">{f.title}</h3>
+            <p class="text-text-muted leading-relaxed">{f.desc}</p>
+          </div>
+        ))} 
+      </div>
+    </div>
+  </section>
+
+  <section class="py-24 px-6" style="background:#000000;">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+      <div class="flex justify-center observe">
+        <div class="relative">
+          <div class="absolute inset-0" style="background:radial-gradient(circle,rgba(255,215,0,0.15),transparent 70%);filter:blur(30px);"></div>
+          <img src="/images/avatar-paitrick.png" alt="Patrick" class="relative w-64 h-64 object-cover rounded-2xl" style="box-shadow:0 0 50px rgba(255,215,0,0.2);" />
+        </div>
+      </div>
+      <div class="observe">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold mb-4 tracking-widest uppercase" style="background:rgba(255,215,0,0.1);border:1px solid rgba(255,215,0,0.25);color:#ffd700;">&#x1F1E8;&#x1F1ED; Swiss Expat in Thailand</div>
+        <h2 class="text-3xl md:text-4xl font-black mb-6">I am Patrick.</h2>
+        <p class="text-text-muted leading-relaxed mb-6">Swiss expat in Thailand. I had liver cirrhosis and AI helped me understand my illness and transform my life. Now I share this knowledge with others.</p>
+        <a href="/en/story" class="btn-gold">My Story &#x2192;</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-24 px-6" style="background:linear-gradient(180deg,#000000,#090912);">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex items-center justify-between mb-12">
+        <h2 class="text-3xl font-black observe">{tr.blog.title}</h2>
+        <a href="/en/blog" class="btn-blue text-sm">{tr.blog.all}</a>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {posts.map((post, i) => (
+          <article class="card p-6 observe" style={`transition-delay:${i*0.1}s`}>
+            <div class="flex items-center gap-2 mb-3">
+              <span class="lang-badge lang-badge-de">DE</span>
+              <time class="text-xs text-text-muted">{post.date}</time>
+            </div>
+            <h3 class="text-xl font-bold mb-3 text-text-light">{post.title}</h3>
+            <p class="text-text-muted text-sm mb-4 leading-relaxed">{post.excerpt}</p>
+            <a href={`/blog/${post.slug}`} class="text-ai-blue text-sm font-semibold hover:text-ai-blue-dark transition-colors">{tr.blog.readMore}</a>
+          </article>
+        ))} 
+      </div>
+    </div>
+  </section>
+
+</Layout>

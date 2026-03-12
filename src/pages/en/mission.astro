@@ -1,0 +1,56 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { t } from '../../i18n/translations';
+const lang = 'en';
+const tr = t(lang);
+---
+<Layout lang={lang} title={tr.mission.title}>
+
+  <section class="py-24 px-6" style="background:linear-gradient(135deg,#000000,#090912);">
+    <div class="max-w-4xl mx-auto text-center">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold mb-6 tracking-widest uppercase" style="background:rgba(0,168,255,0.1);border:1px solid rgba(0,168,255,0.25);color:#00a8ff;">&#x1F3AF; {tr.nav.mission}</div>
+      <h1 class="text-4xl md:text-5xl font-black mb-8">{tr.mission.statement}</h1>
+      <div class="w-24 h-0.5 mx-auto" style="background:linear-gradient(90deg,transparent,#00a8ff,transparent);"></div>
+    </div>
+  </section>
+
+  <section class="py-20 px-6" style="background:#000000;">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {tr.mission.pillars.map((p, i) => (
+          <div class="card p-8 text-center observe" style={`transition-delay:${i*0.15}s`}>
+            <div class="text-5xl mb-4">{p.icon}</div>
+            <h3 class="text-xl font-black mb-3" style="color:#ffd700;">{p.title}</h3>
+            <p class="text-text-muted leading-relaxed">{p.desc}</p>
+          </div>
+        ))} 
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 px-6" style="background:#090912;">
+    <div class="max-w-3xl mx-auto observe">
+      <h2 class="text-2xl font-black mb-8 text-center" style="color:#8892a0;">{tr.mission.not_title}</h2>
+      <div class="glass p-8">
+        <ul class="space-y-4">
+          {tr.mission.not_list.map(item => (
+            <li class="flex items-center gap-3 text-text-muted">
+              <span style="color:#00a8ff;font-size:1.2rem;">&#x2715;</span>
+              {item}
+            </li>
+          ))} 
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 px-6 text-center" style="background:#000000;">
+    <div class="max-w-2xl mx-auto observe">
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="/en/workshops" class="btn-gold">{tr.nav.workshops} &#x2192;</a>
+        <a href="/en/partner" class="btn-blue">{tr.nav.partner}</a>
+      </div>
+    </div>
+  </section>
+
+</Layout>

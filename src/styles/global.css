@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: #000000;
+    color: #e8eaf0;
+    font-family: Inter, system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,h2,h3,h4,h5,h6 { font-weight: 700; line-height: 1.2; }
+}
+
+@layer components {
+  .glass {
+    background: rgba(9,9,18,0.75);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(0,168,255,0.12);
+    border-radius: 1rem;
+  }
+  .glow-blue { text-shadow: 0 0 30px rgba(0,168,255,0.9), 0 0 60px rgba(0,168,255,0.5); }
+  .glow-gold { text-shadow: 0 0 30px rgba(255,215,0,0.9), 0 0 60px rgba(255,215,0,0.5); }
+  .glow-box-blue { box-shadow: 0 0 25px rgba(0,168,255,0.4), 0 0 50px rgba(0,168,255,0.2); }
+  .glow-box-gold { box-shadow: 0 0 25px rgba(255,215,0,0.4), 0 0 50px rgba(255,215,0,0.2); }
+
+  .observe {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.75s ease, transform 0.75s ease;
+  }
+  .observe.visible { opacity: 1; transform: translateY(0); }
+
+  .btn-gold {
+    display: inline-flex; align-items: center; gap: .5rem;
+    padding: .875rem 2rem;
+    background: linear-gradient(135deg, #ffd700, #c9a050);
+    color: #000; font-weight: 800; font-size: .875rem;
+    letter-spacing: .06em; text-transform: uppercase;
+    text-decoration: none; border-radius: .5rem; border: none;
+    cursor: pointer; transition: all .3s;
+    box-shadow: 0 0 25px rgba(255,215,0,.3);
+  }
+  .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 0 45px rgba(255,215,0,.65); }
+
+  .btn-blue {
+    display: inline-flex; align-items: center; gap: .5rem;
+    padding: .875rem 2rem;
+    background: transparent; color: #00a8ff;
+    font-weight: 800; font-size: .875rem;
+    letter-spacing: .06em; text-transform: uppercase;
+    text-decoration: none; border-radius: .5rem;
+    border: 2px solid #00a8ff; cursor: pointer; transition: all .3s;
+    box-shadow: 0 0 15px rgba(0,168,255,.15);
+  }
+  .btn-blue:hover { background:#00a8ff; color:#000; transform:translateY(-2px); box-shadow:0 0 40px rgba(0,168,255,.6); }
+
+  .card {
+    background: rgba(9,9,18,.8);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(0,168,255,.12);
+    border-radius: 1rem;
+    transition: border-color .3s, box-shadow .3s, transform .3s;
+  }
+  .card:hover {
+    border-color: rgba(0,168,255,.35);
+    box-shadow: 0 0 30px rgba(0,168,255,.15);
+    transform: translateY(-4px);
+  }
+
+  .form-input {
+    width: 100%;
+    background: rgba(0,0,0,.4);
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: .5rem;
+    padding: .875rem 1.125rem;
+    color: #e8eaf0; font-size: .9rem;
+    font-family: inherit; outline: none;
+    transition: border-color .2s, box-shadow .2s;
+    resize: vertical;
+  }
+  .form-input:focus { border-color: rgba(0,168,255,.5); box-shadow: 0 0 15px rgba(0,168,255,.15); }
+  .form-input::placeholder { color: #7a8899; }
+
+  .section { padding: 5rem 1.5rem; max-width: 1280px; margin: 0 auto; }
+
+  .lang-badge {
+    display: inline-block; padding: .15rem .4rem;
+    border-radius: 3px; font-size: .65rem;
+    font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
+  }
+  .lang-badge-de { background: rgba(0,168,255,.15); color: #00a8ff; border: 1px solid rgba(0,168,255,.3); }
+  .lang-badge-en { background: rgba(255,215,0,.1); color: #ffd700; border: 1px solid rgba(255,215,0,.3); }
+  .lang-badge-th { background: rgba(176,184,200,.1); color: #b0b8c8; border: 1px solid rgba(176,184,200,.3); }
+
+  .nav-link {
+    color: #7a8899; text-decoration: none;
+    font-size: .85rem; font-weight: 500;
+    transition: color .2s; white-space: nowrap;
+  }
+  .nav-link:hover { color: #00a8ff; }
+
+  .circuit-line {
+    position: absolute;
+    background: linear-gradient(90deg, transparent, rgba(0,168,255,.25), transparent);
+    height: 1px; pointer-events: none;
+  }
+  .circuit-dot {
+    position: absolute; width: 5px; height: 5px;
+    border-radius: 50%; background: rgba(0,168,255,.4);
+    box-shadow: 0 0 8px rgba(0,168,255,.6);
+  }
+}
